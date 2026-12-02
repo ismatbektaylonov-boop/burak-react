@@ -1,39 +1,21 @@
-// import React from "react";
-import { Box, Container, Stack } from '@mui/material'
-import Divider from '../../components/divider'
+const statistics = [
+	{ label: 'Restaurants', value: '12' },
+	{ label: 'Experience', value: '8' },
+	{ label: 'Menu', value: '50+' },
+	{ label: 'Clients', value: '200+' },
+]
 
 export default function Statistics() {
 	return (
-		<div className='static-frame'>
-			<Container>
-				<Stack className='info'>
-					<Stack className='static-box'>
-						<Box className='static-num'>12</Box>
-						<Box className='static-text'>Restaurants</Box>
-					</Stack>
-
-					<Divider height='64' width='2' bg='#E3C08D' />
-
-					<Stack className='static-box'>
-						<Box className='static-num'>8</Box>
-						<Box className='static-text'>Experience</Box>
-					</Stack>
-
-					<Divider height='64' width='2' bg='#E3C08D' />
-
-					<Stack className='static-box'>
-						<Box className='static-num'>50+</Box>
-						<Box className='static-text'>Menu</Box>
-					</Stack>
-
-					<Divider height='64' width='2' bg='#E3C08D' />
-
-					<Stack className='static-box'>
-						<Box className='static-num'>200+</Box>
-						<Box className='static-text'>Clients</Box>
-					</Stack>
-				</Stack>
-			</Container>
-		</div>
+		<section className='static-frame' aria-label='Burak at a glance'>
+			<dl className='info'>
+				{statistics.map(({ label, value }) => (
+					<div key={label} className='static-box'>
+						<dt className='static-text'>{label}</dt>
+						<dd className='static-num'>{value}</dd>
+					</div>
+				))}
+			</dl>
+		</section>
 	)
 }

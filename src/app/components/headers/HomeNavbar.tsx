@@ -13,6 +13,7 @@ import { serverApi } from '../../../lib/config'
 import { CartItem } from '../../../lib/types/search'
 import { useGlobals } from '../../hooks/useGlobals'
 import Basket from './Basket'
+import HomeBannerGallery from './HomeBannerGallery'
 
 interface HomeNavbarProps {
 	cartItems: CartItem[]
@@ -45,22 +46,21 @@ export default function HomeNavbar(props: HomeNavbarProps) {
 	const { authMember } = useGlobals()
 
 	return (
-		<div className='home-navbar'>
-			<Container className='navbar-container'>
-				<Stack className='menu'>
+		<header className='home-navbar'>
+			<Container maxWidth={false} disableGutters className='navbar-container'>
+				<Stack component='nav' aria-label='Main navigation' className='menu'>
 					<Box>
-						<NavLink to='/'>
+						<NavLink exact to='/' aria-label='Burak home'>
 							<img
 								className='brand-logo'
 								src='/icons/burak.svg'
-								alt='logo'
-								style={{ width: '125px', height: '30px' }}
-							></img>
+								alt=''
+							/>
 						</NavLink>
 					</Box>
 					<Stack className='links'>
 						<Box className={'hover-line'}>
-							<NavLink activeClassName={'underline'} to='/'>
+							<NavLink exact activeClassName='underline' to='/'>
 								Home
 							</NavLink>
 						</Box>
@@ -103,7 +103,6 @@ export default function HomeNavbar(props: HomeNavbarProps) {
 								<Button
 									className='login-button'
 									variant='contained'
-									style={{ background: '#3776CC', color: '#f8f8ff' }}
 									onClick={() => setLoginOpen(true)}
 								>
 									Login
@@ -168,28 +167,23 @@ export default function HomeNavbar(props: HomeNavbarProps) {
 
 				<Stack className='header-frame'>
 					<Stack className='detail'>
-						<Box className={'head-main-txt'}>
-							World's Most Delicious Cousine
-						</Box>
-						<Box className={'wel-txt'}>The choice, not just a choice</Box>
-						<Box className={'service-txt'}>24 hours Service</Box>
-						<Box className={'signup'}>
-							{!authMember ? (
-								<Button
-									variant={'contained'}
-									className={'signup-button'}
-									onClick={() => setSignupOpen(true)}
-								>
-									SIGN UP
-								</Button>
-							) : null}
-						</Box>
+						<h1 className='head-main-txt'>World’s Most Delicious Cuisine</h1>
+						<p className='wel-txt'>The choice, not just a choice</p>
+						<p className='service-txt'>24 hours Service</p>
+						{!authMember && (
+							<Button
+								variant='contained'
+								className='signup-button'
+								onClick={() => setSignupOpen(true)}
+							>
+								Sign up
+							</Button>
+						)}
 					</Stack>
-					<Box className='logo-frame'>
-						<div className='logo-img'></div>
-					</Box>
+					<img className='logo-img' src='/img/logo.webp' alt='CZN Burak Gurme' />
 				</Stack>
 			</Container>
-		</div>
+			<HomeBannerGallery />
+		</header>
 	)
 }

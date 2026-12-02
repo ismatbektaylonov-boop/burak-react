@@ -5,52 +5,65 @@
 
 /* Statistics */
 .homepage .static-frame {
-	width: 100%;
-	height: 236px;
-	background: #343434;
+	padding: clamp(2rem, 3.1vw, 3.25rem) max(9vw, calc((100% - 82rem) / 2));
+	background: #242424;
+	color: #ebc894;
 }
 
 .homepage .static-frame .info {
-	height: 100%;
-	display: flex;
-	flex-direction: row;
-	justify-content: space-between;
-	align-items: center;
-}
-
-.homepage .static-frame .info .info-stack {
-	display: flex;
-	flex-direction: row;
-	align-items: center;
-}
-
-.homepage .static-frame .info .static-box {
-	width: 200px;
-	height: 116px;
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	justify-content: center;
-}
-
-.homepage .static-frame .info .static-box .static-num {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	margin: 0;
+	font-family: Georgia, 'Times New Roman', serif;
 	text-align: center;
-	font-family: Poppins;
-	font-size: 54px;
-	font-style: normal;
-	font-weight: 600;
-	line-height: 80px;
-	color: #d7b686;
 }
 
-.homepage .static-frame .info .static-box .static-text {
-	text-align: center;
-	font-family: Poppins;
-	font-size: 20px;
-	font-style: normal;
-	font-weight: 500;
-	line-height: 30px;
-	color: #d7b586;
+.homepage .static-frame .static-box {
+	position: relative;
+	display: flex;
+	flex-direction: column-reverse;
+	gap: 0.4rem;
+}
+
+.homepage .static-frame .static-box + .static-box::before {
+	position: absolute;
+	top: 50%;
+	left: 0;
+	height: 70%;
+	border-left: 2px solid currentColor;
+	transform: translateY(-50%);
+	content: '';
+}
+
+.homepage .static-frame .static-num {
+	margin: 0;
+	font-size: clamp(2.35rem, 3.4vw, 3.6rem);
+	font-weight: 700;
+	line-height: 1;
+}
+
+.homepage .static-frame .static-text {
+	font-size: clamp(0.875rem, 1.4vw, 1.5rem);
+}
+
+@media (max-width: 900px) {
+	.homepage .static-frame {
+		padding-inline: 5vw;
+	}
+}
+
+@media (max-width: 420px) {
+	.homepage .static-frame {
+		padding-inline: 2vw;
+	}
+
+	.homepage .static-frame .static-num {
+		font-size: 1.9rem;
+	}
+
+	.homepage .static-frame .static-box + .static-box::before {
+		border-width: 1px;
+	}
 }
 
 /* POPULAR DISHES*/
